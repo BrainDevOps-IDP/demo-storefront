@@ -16,7 +16,7 @@ export const content: Content = {
   brand: 'Brightwave',
   banner: '',
   hero: {
-    title: 'BROKEN',
+    title: 'Light that follows your day',
     subtitle: 'Smart lamps that match the mood of every hour, from slow mornings to late nights.',
     cta: 'Shop the collection',
   },
