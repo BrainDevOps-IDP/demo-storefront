@@ -11,8 +11,8 @@ export interface Content {
   footer: string
 }
 
-// All visible copy lives here. An empty banner hides the banner.
-export const content: Content = {
+// English content (default)
+export const contentEn: Content = {
   brand: 'Brightwave',
   banner: '',
   hero: {
@@ -26,4 +26,31 @@ export const content: Content = {
     { title: 'Ships in 48 hours', text: 'Every order leaves our warehouse within two business days.' },
   ],
   footer: '© Brightwave Lighting. All rights reserved.',
+}
+
+// Spanish content
+export const contentEs: Content = {
+  brand: 'Brightwave',
+  banner: '',
+  hero: {
+    title: 'Luz que sigue tu día',
+    subtitle: 'Lámparas inteligentes que se adaptan al estado de ánimo de cada hora, desde mañanas tranquilas hasta noches intensas.',
+    cta: 'Compra la colección',
+  },
+  features: [
+    { title: 'Color adaptable', text: 'Cálido al amanecer, brillante al mediodía, suave por la noche. Sin configuración.' },
+    { title: 'Garantía de diez años', text: 'Construido para durar, con reparaciones gratuitas durante una década completa.' },
+    { title: 'Envío en 48 horas', text: 'Cada pedido sale de nuestro almacén en dos días laborables.' },
+  ],
+  footer: '© Brightwave Lighting. Todos los derechos reservados.',
+}
+
+// mutable export used by the app; starts with English
+export let content: Content = { ...contentEn }
+
+// helper to switch language
+export function setLanguage(lang: 'en' | 'es'): void {
+  const src = lang === 'en' ? contentEn : contentEs
+  // shallow copy properties
+  Object.assign(content, src)
 }
