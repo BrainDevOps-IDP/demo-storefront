@@ -1,8 +1,35 @@
-import { content } from './content'
+import { useEffect, useState } from 'react'
+import { content, setLanguage } from './content'
 
 export default function App() {
+  const [isDark, setIsDark] = useState(false)
+  const [lang, setLang] = useState<'en' | 'es'>('en')
+
+  // Apply dark mode class to root element
+  useEffect(() => {
+    const root = document.documentElement
+    if (isDark) {
+      root.classList.add('dark')
+    } else {
+      root.classList.remove('dark')
+    }
+  }, [isDark])
+
+  // Switch language content
+  useEffect(() => {
+    setLanguage(lang)
+  }, [lang])
+
   return (
     <>
+      {/* Language selector */}
+      <nav className="lang-selector" aria-label="language selector">
+        <button onClick={() => setLang('en')} disabled={lang === 'en'}>EN</button>
+        <button onClick={() => setLang('es')} disabled={lang === 'es'}>ES</button>
+        <button onClick={() => setIsDark(!isDark)} aria-label="toggle dark mode">
+          {isDark ? 'Light' : 'Dark'}
+        </button>
+      </nav>
       {content.banner && (
         <div className="banner" role="status">
           {content.banner}
